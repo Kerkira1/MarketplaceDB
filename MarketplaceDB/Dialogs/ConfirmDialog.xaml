@@ -38,7 +38,7 @@
                     FontSize="14"
                     Cursor="Hand"
                     IsCancel="True"
-                    Click="NoButton_Click"/>
+                    />
             <Button Content="Да"
                     Height="38"
                     Padding="20,0"
@@ -49,7 +49,7 @@
                     BorderThickness="0"
                     Cursor="Hand"
                     IsDefault="True"
-                    Click="YesButton_Click"/>
+                   />
         </StackPanel>
     </Grid>
 </Window>
