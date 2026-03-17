@@ -1,0 +1,180 @@
+﻿<Window x:Class="MarketplaceDB.User.User_Pages.ProductDetailsPage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MarketplaceDB.User.User_Pages"
+        mc:Ignorable="d"
+        Title="ProductDetailsPage" Height="450" Width="800">
+    <!--
+      ProductDetailsPage
+      Получает Product через NavigationService (передаётся при навигации)
+      Команды: AddToCartCommand, GoBackCommand,
+      IncreaseQuantityCommand, DecreaseQuantityCommand
+      Свойства: Quantity (int), CanAddToCart (bool), AddedToCart (bool)
+    -->
+
+    <ScrollViewer Background="#F5F6FA">
+        <Grid Margin="24,20" MaxWidth="880" HorizontalAlignment="Left">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Button Grid.Row="0"
+                    Content="← Вернуться в каталог"
+                    HorizontalAlignment="Left"
+                    Padding="0"
+                    FontSize="13"
+                    Foreground="#3D5AFE"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Margin="0,0,0,20"
+                    Command="{Binding GoBackCommand}"/>
+            
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="360"/>
+                    <!-- Изображение -->
+                    <ColumnDefinition Width="*"/>
+                    <!-- Описание -->
+                </Grid.ColumnDefinitions>
+
+                <!-- ── Изображение ── -->
+                <Border Grid.Column="0"
+                        Background="White"
+                        BorderBrush="#E5E7EB"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Height="360"
+                        Margin="0,0,24,0">
+                    <Image Source="{Binding Product.ImagePath}"
+                           Stretch="Uniform"
+                           Margin="16"/>
+                </Border>
+
+                <!-- ── Информация ── -->
+                <StackPanel Grid.Column="1">
+
+                    <!-- Категория -->
+                    <Border Background="#EEF2FF"
+                            BorderBrush="#C7D2FE"
+                            BorderThickness="1"
+                            CornerRadius="4"
+                            Padding="8,3"
+                            HorizontalAlignment="Left"
+                            Margin="0,0,0,10">
+                        <TextBlock Text="{Binding Product.Category.Name}"
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Foreground="#3D5AFE"/>
+                    </Border>
+
+                    <!-- Название -->
+                    <TextBlock Text="{Binding Product.Name}"
+                               FontSize="26"
+                               FontWeight="Bold"
+                               Foreground="#111827"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,12"/>
+
+                    <!-- Цена -->
+                    <TextBlock Text="{Binding Product.Price, StringFormat={}{0:N2} ₽}"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Foreground="#3D5AFE"
+                               Margin="0,0,0,20"/>
+
+                    <!-- Разделитель -->
+                    <Separator Margin="0,0,0,16"/>
+
+                    <!-- Описание -->
+                    <TextBlock Text="Описание"
+                               FontSize="12"
+                               FontWeight="Bold"
+                               Foreground="#6B7280"
+                               Margin="0,0,0,6"/>
+                    <TextBlock Text="{Binding Product.Description}"
+                               FontSize="14"
+                               Foreground="#374151"
+                               TextWrapping="Wrap"
+                               LineHeight="22"
+                               Margin="0,0,0,20"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,24">
+                        <TextBlock Text="В наличии: "
+                                   FontSize="13"
+                                   Foreground="#6B7280"/>
+                        <TextBlock Text="{Binding Product.Stock, StringFormat={}{0} шт.}"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="#16A34A"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+
+                        <Border BorderBrush="#E5E7EB"
+                                BorderThickness="1"
+                                CornerRadius="6"
+                                Height="42"
+                                Width="108"
+                                Margin="0,0,12,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="36"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="36"/>
+                                </Grid.ColumnDefinitions>
+                                <Button Grid.Column="0"
+                                        Content="−"
+                                        FontSize="18"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        Cursor="Hand"
+                                        Command="{Binding DecreaseQuantityCommand}"/>
+                                <TextBlock Grid.Column="1"
+                                           Text="{Binding Quantity}"
+                                           FontSize="15"
+                                           FontWeight="SemiBold"
+                                           Foreground="#111827"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                                <Button Grid.Column="2"
+                                        Content="+"
+                                        FontSize="18"
+                                        Background="Transparent"
+                                        BorderThickness="0"
+                                        Cursor="Hand"
+                                        Command="{Binding IncreaseQuantityCommand}"/>
+                            </Grid>
+                        </Border>
+                        <Button Content="Добавить в корзину"
+                                Height="42"
+                                Padding="20,0"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                Background="#3D5AFE"
+                                Foreground="White"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Command="{Binding AddToCartCommand}"
+                                IsEnabled="{Binding CanAddToCart}"/>
+                    </StackPanel>
+                    <Border Background="#F0FDF4"
+                            BorderBrush="#86EFAC"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="12,8"
+                            Visibility="{Binding AddedToCart,
+                                Converter={StaticResource BoolToVisibilityConverter}}">
+                        <TextBlock Text="✓ Товар добавлен в корзину"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="#16A34A"/>
+                    </Border>
+
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</Window>

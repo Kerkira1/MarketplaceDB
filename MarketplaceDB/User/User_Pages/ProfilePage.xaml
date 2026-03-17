@@ -1,0 +1,105 @@
+﻿<Window x:Class="MarketplaceDB.User.User_Pages.ProfilePage"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MarketplaceDB.User.User_Pages"
+        mc:Ignorable="d"
+        Title="ProfilePage" Height="450" Width="800">
+    <!--
+      ProfilePage
+      Свойства: UserName, Login, RoleDisplay
+      Команды: LogoutCommand
+    -->
+
+    <Grid Margin="24,20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Профиль"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   Foreground="#111827"
+                   Margin="0,0,0,24"/>
+
+        <Border Grid.Row="1"
+                Background="White"
+                BorderBrush="#E5E7EB"
+                BorderThickness="1"
+                CornerRadius="10"
+                Padding="28"
+                MaxWidth="480"
+                HorizontalAlignment="Left">
+            <StackPanel>
+
+                <!-- имя -->
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,24">
+                    <Border Width="60"
+                            Height="60"
+                            CornerRadius="30"
+                            Background="#EEF2FF"
+                            Margin="0,0,16,0">
+                        <TextBlock Text="{Binding UserInitials}"
+                                   FontSize="22"
+                                   FontWeight="Bold"
+                                   Foreground="#3D5AFE"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding UserName}"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   Foreground="#111827"/>
+                        <TextBlock Text="{Binding RoleDisplay}"
+                                   FontSize="13"
+                                   Foreground="#6B7280"
+                                   Margin="0,3,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <Separator Margin="0,0,0,20"/>
+
+                <!--Логин -->
+                <StackPanel Margin="0,0,0,14">
+                    <TextBlock Text="Логин"
+                               FontSize="11"
+                               FontWeight="Bold"
+                               Foreground="#9CA3AF"
+                               Margin="0,0,0,4"/>
+                    <TextBlock Text="{Binding Login}"
+                               FontSize="15"
+                               Foreground="#111827"/>
+                </StackPanel>
+
+                <!--Роль -->
+                <StackPanel Margin="0,0,0,28">
+                    <TextBlock Text="Роль"
+                               FontSize="11"
+                               FontWeight="Bold"
+                               Foreground="#9CA3AF"
+                               Margin="0,0,0,4"/>
+                    <TextBlock Text="{Binding RoleDisplay}"
+                               FontSize="15"
+                               Foreground="#111827"/>
+                </StackPanel>
+
+                <Button Content="Выйти из аккаунта"
+                        Height="42"
+                        Padding="20,0"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        Foreground="#EF4444"
+                        Background="#FEF2F2"
+                        BorderBrush="#FCA5A5"
+                        BorderThickness="1"
+                        Cursor="Hand"
+                        HorizontalAlignment="Left"
+                        Command="{Binding LogoutCommand}"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
